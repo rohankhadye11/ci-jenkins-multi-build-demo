@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.vit.demo'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.named('test') {
+    useJUnit()
+    testLogging {
+        events "passed", "skipped", "failed", "standardOut", "standardError"
+    }
+}
+
+jar {
+    archiveBaseName = 'ci-jenkins-demo'
+    archiveVersion = '1.0.0'
+    manifest {
+        attributes(
+            'Main-Class': 'com.vit.demo.App'
+        )
+    }
+}

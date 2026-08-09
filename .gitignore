@@ -1,0 +1,23 @@
+# Maven build outputs
+target/
+
+# Gradle build outputs
+build/
+.gradle/
+
+# Ant build outputs
+ant-build/
+lib/
+
+# Local tools & downloads
+tools/
+*.zip
+*.war
+*.log
+*.docx
+*.webp
+*.png
+
+# IDE specific files
+.idea/
+*.class
